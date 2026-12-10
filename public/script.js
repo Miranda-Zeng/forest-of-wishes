@@ -13,7 +13,7 @@ let brushColor = "#2D8659";
 let myLocation = null;
 
 function setup() {
-    let canvas = createCanvas(min(windowWidth - 40, 400), 450);
+    let canvas = createCanvas(min(windowWidth - 80, 400), 400);
     canvas.parent("canva");
     background("#FFF8EF");
   }

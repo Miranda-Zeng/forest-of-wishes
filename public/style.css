@@ -3,15 +3,20 @@ canvas {
     touch-action: none;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   }
+html, body{
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
 
 body{
-  margin: 0;
+  background: #E9D9EC;
 }
 
   #canva {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
+    margin: 20px 0 35px;
   }
   
   #colors {
@@ -19,6 +24,7 @@ body{
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
+    padding: 15px 10px;
   }
 
   .color-btn {
@@ -221,6 +227,8 @@ body{
 
 #drawingPage {
   min-height: 100vh;
+  min-height: 100dvh;
+
   background: url("images/purplebkg.png") center / cover no-repeat;
 }
 
