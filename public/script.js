@@ -221,3 +221,20 @@ function drawAnother() {
   trees.addEventListener("touchend", function() {
     forestPaused = false;
   });
+
+
+function showPhotoPage() {
+    document.getElementById("canva").style.display = "none";
+    document.getElementById("colors").style.display = "none";
+    document.getElementById("photoBtn").style.display = "none";
+  
+    document.getElementById("photoPage").style.display = "block";
+  }
+
+function backToDrawing() {
+    document.getElementById("canva").style.display = "flex";
+    document.getElementById("colors").style.display = "flex";
+    document.getElementById("photoBtn").style.display = "block";
+  
+    document.getElementById("photoPage").style.display = "none";
+  }
