@@ -22,7 +22,7 @@
     </div>
     <button id="photobtn" onclick="showPhotoPage()">Or upload a Photo</button>
     <div id="photoPage">
-      <input type="file" id="photoInput" accept="image/*">
+      <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(this.files[0])">
       <img id="photoPreview">
       <button onclick="backToDrawing()">Back to Drawing</button>
     </div>
