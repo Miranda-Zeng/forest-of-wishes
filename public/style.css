@@ -250,3 +250,23 @@ body{
   background-image: url("images/another-btn.png");
   color: white;
 }
+
+#photoPage {
+  display: none;
+  text-align: center;
+  margin: 20px auto;
+}
+
+#photobtn {
+  display: block;
+  margin: 15px auto;
+}
+
+#photoPreview {
+  display: none;
+  width: 80%;
+  max-width: 400px;
+  max-height: 380px;
+  object-fit: contain;
+  margin: 20px auto;
+}

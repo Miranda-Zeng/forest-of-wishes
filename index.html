@@ -9,7 +9,7 @@
 </head>
 <body>
   <div id="drawingPage">
-    <h1>Draw your Christmas tree!</h1>
+    <h1>Plant your Christmas tree!</h1>
     <div id="canva"></div>
     <div id="colors">
       <button class="color-btn" style="background-color: #2D8659;" onclick="changeColor('#2D8659')"></button>
@@ -19,6 +19,13 @@
       <button class="color-btn" style="background-color: #884b0b;" onclick="changeColor('#884b0b')"></button>
       <button onclick="changeColor('#FFF8EF')">Eraser</button>
       <button onclick="clearCanvas()">Clear</button>
+      <button id="photobtn" onclick="showPhotoPage()">Or upload a Photo</button>
+
+      <div id="photoPage">
+        <input type="file" id="photoInput" accept="image/*">
+        <img id="photoPreview">
+        <button onclick="backToDrawing()">Back to Drawing</button>
+      </div>
     </div>
     <div id="wishSection">
       <p>Leave your wish ~</p>
