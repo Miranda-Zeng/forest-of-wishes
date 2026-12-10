@@ -18,22 +18,19 @@ const server = app.listen(port, () => {
 
 const io = socketIO(server);
 
-io.on('connection', (socket) => {
-  console.log('Client connected');
-  console.log(socket.id);
-  
-  //receives the rotation emitter from Client
-  socket.on("emoji", (arg) => {
-    console.log(arg); 
-    io.emit('emojiResponse', arg);
+let treeHistory = [];
+
+io.on('connection', function(socket) {
+  console.log('Client connected:', socket.id);
+
+  socket.emit('treeHistory', treeHistory);
+
+  socket.on('newTree', function(data) {
+    treeHistory.push(data);
+    io.emit('treeResponse', data);
   });
 
-  //receives the name emitter from Client
-  // socket.on("name", (arg) => {
-  //   //console.log(arg);
-  //   io.emit('response', arg);
-  // });
-
-  socket.on('disconnect', () => console.log('Client disconnected'));
+  socket.on('disconnect', function() {
+    console.log('Client disconnected');
+  });
 });
-

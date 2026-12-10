@@ -1,40 +1,58 @@
 <!DOCTYPE html>
-<html lang="eng">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=.7"/>
-    <meta name="description" content="frequency links (2023). a multi-player synthesizer" />
-    <meta name="robots" content="index,follow" />
-    <meta property="og:title" content="frequency links (2023)" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url"/>
-    <meta property="og:description" content="frequency links by Tommy (2023)" />
-    <meta
-      property="og:image"
-      content="https://frequency-links.vercel.app/holdinghands.png"
-    />
-    <meta name="twitter:card" content="summary" />
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/p5.sound@latest/dist/p5.sound.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="/socket.io/socket.io.js"></script>
-    <title>frequency-links</title>
-  </head>
-  <body>
-    <div id="main">
-      <div id="emoji-picker">
-        <p>choose an emoji and leave it anywhere.</p>
-        <button type="button" class="emoji-button">😃</button>
-        <button type="button" class="emoji-button">👻</button>
-        <button type="button" class="emoji-button">👋</button>
-        <button type="button" class="emoji-button">🤩</button>
-        <button type="button" class="emoji-button">💅</button>
-        <button type="button" class="emoji-button">🤪</button>
-        <button type="button" class="emoji-button">😉</button>
-        <button type="button" class="emoji-button">🎃</button>
-      </div>
-      <div id="emoji-space"></div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest of Wishes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
+</head>
+<body>
+  <div id="drawingPage">
+    <h1>Draw your Christmas tree!</h1>
+    <div id="canva"></div>
+    <div id="colors">
+      <button class="color-btn" style="background-color: #2D8659;" onclick="changeColor('#2D8659')"></button>
+      <button class="color-btn" style="background-color: #E5A0AC;" onclick="changeColor('#E5A0AC')"></button>
+      <button class="color-btn" style="background-color: #E6BF59;" onclick="changeColor('#E6BF59')"></button>
+      <button class="color-btn" style="background-color: #729fe2;" onclick="changeColor('#729fe2')"></button>
+      <button class="color-btn" style="background-color: #884b0b;" onclick="changeColor('#884b0b')"></button>
+      <button onclick="changeColor('#FFF8EF')">Eraser</button>
+      <button onclick="clearCanvas()">Clear</button>
     </div>
-    <script src="sketch.js"></script>
-  </body>
+    <div id="wishSection">
+      <p>Leave your wish ~</p>
+      <textarea id="wish" placeholder="Write your wish here..." maxlength="200"></textarea>
+      <button id="preview-btn" class ="primary-btn" onclick="finishTree()">Preview My Tree</button>
+      <button id="locationbtn" class ="primary-btn" onclick="getLocation()">Share my Location</button>
+    </div>
+    <div id="preview">
+      <div id="previewCard">
+        <h2>Your Christmas Tree 🎄</h2>
+        <img id="treePreview">
+        <p id="wishPreview"></p>
+        <button id = "edit-btn" class ="secondary-white-btn" onclick="closePreview()">Back to Edit</button>
+        <button id="upload-btn" class ="primary-btn" onclick="uploadTree()">Upload My Tree</button>
+      </div>
+    </div>
+  </div>
+  <div id="forest">
+    <h1>Forest of Wishes 🎄</h1>
+    <p>A little forest growing with wishes from everywhere.</p> 
+    <button class ="another-btn" onclick = "drawAnother()">Draw Another Tree</button>
+    <div id="trees"></div>
+  </div>
+  <div id="treePopup">
+    <div id="wishCard">
+      <h2>A Wish for You</h2>
+      <img id="giftTree" alt="A christmas tree drawn by someone">
+      <p id="message"></p>
+      <button class = "secondary-white-btn" onclick="closeCard()">close</button>
+      <p id="distance"></p>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+  
+</body>
 </html>
