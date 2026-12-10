@@ -9,41 +9,56 @@ uploadSound.volume=0.4;
 wishSound.volume=0.4;
 
 
-let brushColor = "#2D8659";
+let brushColor = null;
 let myLocation = null;
 
 function setup() {
     let canvas = createCanvas(min(windowWidth - 80, 400), 400);
     canvas.parent("canva");
     background("#FFF8EF");
+
+  canvas.elt.addEventListener("pointerdown", startDrawing);
+  canvas.elt.addEventListener("pointermove", keepDrawing);
+  canvas.elt.addEventListener("pointerup", stopDrawing);
+  canvas.elt.addEventListener("pointercancel", stopDrawing);
   }
 
-let lastX;
-let lastY;
+let drawing = false;
+let lastX, lastY;
+let activePointer = null;
   
-function mousePressed() {
-    lastX = mouseX;
-    lastY = mouseY;
+function startDrawing(event) {
+  if (brushColor === null) return;
+  if (drawing || event.button !== 0) return;
+  
+    drawing = true;
+    activePointer = event.pointerId;
+    lastX = event.offsetX;
+    lastY = event.offsetY;
+    event.currentTarget.setPointerCapture(event.pointerId);
+}
+  
+function keepDrawing(event) {
+    if (!drawing || event.pointerId !== activePointer) return;
+  
+    let x = event.offsetX;
+    let y = event.offsetY;
+  
+    stroke(brushColor);
+    strokeWeight(8);
+    strokeCap(ROUND);
+  
+    line(lastX, lastY, x, y);
+  
+    lastX = x;
+    lastY = y;
   }
   
-function mouseDragged() {
-    if (lastX !== undefined) {
-      stroke(brushColor);
-      strokeWeight(8);
-      strokeCap(ROUND);
+function stopDrawing(event) {
+    if (event.pointerId !== activePointer) return;
   
-      line(lastX, lastY, mouseX, mouseY);
-    }
-  
-    lastX = mouseX;
-    lastY = mouseY;
-  
-    return false;
-  }
-  
-function mouseReleased() {
-    lastX = undefined;
-    lastY = undefined;
+    drawing = false;
+    activePointer = null;
   }
 
 
@@ -127,6 +142,7 @@ function drawAnother() {
     document.getElementById("drawingPage").style.display = "block";
     clearCanvas();
     document.getElementById("wish").value = "";
+    brushColor = null;
   }
 
   socket.on("treeResponse", function(data){
