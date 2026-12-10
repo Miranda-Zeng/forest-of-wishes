@@ -226,7 +226,7 @@ function drawAnother() {
 function showPhotoPage() {
     document.getElementById("canva").style.display = "none";
     document.getElementById("colors").style.display = "none";
-    document.getElementById("photoBtn").style.display = "none";
+    document.getElementById("photobtn").style.display = "none";
   
     document.getElementById("photoPage").style.display = "block";
   }
@@ -234,7 +234,7 @@ function showPhotoPage() {
 function backToDrawing() {
     document.getElementById("canva").style.display = "flex";
     document.getElementById("colors").style.display = "flex";
-    document.getElementById("photoBtn").style.display = "block";
+    document.getElementById("photobtn").style.display = "block";
   
     document.getElementById("photoPage").style.display = "none";
   }
