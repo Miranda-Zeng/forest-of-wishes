@@ -17,27 +17,45 @@ function setup() {
     canvas.parent("canva");
     background("#FFF8EF");
   }
+
+let lastX;
+let lastY;
   
-  function mouseDragged() {
-    
-    stroke(brushColor);
-    strokeWeight(8);
-    strokeCap(ROUND);
+function mousePressed() {
+    lastX = mouseX;
+    lastY = mouseY;
+  }
   
-    line(pmouseX, pmouseY, mouseX, mouseY);
+function mouseDragged() {
+    if (lastX !== undefined) {
+      stroke(brushColor);
+      strokeWeight(8);
+      strokeCap(ROUND);
+  
+      line(lastX, lastY, mouseX, mouseY);
+    }
+  
+    lastX = mouseX;
+    lastY = mouseY;
+  
     return false;
-    
+  }
+  
+function mouseReleased() {
+    lastX = undefined;
+    lastY = undefined;
   }
 
-  function changeColor(color) {
+
+function changeColor(color) {
     brushColor = color;
   }
 
-  function clearCanvas() {
+function clearCanvas() {
     background("#FFF8EF");
   }
 
-  function finishTree() {
+function finishTree() {
     let wish = document.getElementById("wish").value;
     if (wish.trim() === "") {
       alert("Please write a wish first!");
@@ -49,11 +67,11 @@ function setup() {
     document.getElementById("preview").style.display = "flex";
   }
 
-  function closePreview() {
+function closePreview() {
     document.getElementById("preview").style.display = "none";
   }
 
-  function uploadTree() {
+function uploadTree() {
     let image = document.getElementById("treePreview").src;
     let wish = document.getElementById("wish").value.trim();
     uploadSound.currentTime = 0;
@@ -66,7 +84,7 @@ function setup() {
     document.getElementById("drawingPage").style.display = "none";
   }
 
-  function addTree(data){
+function addTree(data){
     let newTree = document.createElement("img");
     newTree.src = data.image;
     newTree.className = "forestTree";
@@ -97,14 +115,14 @@ function setup() {
     document.getElementById("trees").appendChild(newTree);
   }
 
-  function closeCard(){
+function closeCard(){
     document.getElementById("treePopup").style.display = "none";
     forestPaused = false;
     wishSound.pause();
     wishSound.currentTime = 0;
   }
 
-  function drawAnother() {
+function drawAnother() {
     document.getElementById("forest").style.display = "none";
     document.getElementById("drawingPage").style.display = "block";
     clearCanvas();
