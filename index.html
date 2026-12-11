@@ -17,8 +17,8 @@
       <button class="color-btn" style="background-color: #E6BF59;" onclick="changeColor('#E6BF59')"></button>
       <button class="color-btn" style="background-color: #729fe2;" onclick="changeColor('#729fe2')"></button>
       <button class="color-btn" style="background-color: #884b0b;" onclick="changeColor('#884b0b')"></button>
-      <button onclick="changeColor('#FFF8EF')">Eraser</button>
-      <button onclick="clearCanvas()">Clear</button>
+      <button class="tool-btn" onclick="changeColor('#FFF8EF')">Eraser</button>
+      <button class="tool-btn" onclick="clearCanvas()">Clear</button>
     </div>
     <button id="photobtn" onclick="showPhotoPage()">Or upload a Photo</button>
     <div id="photoPage">
@@ -32,6 +32,9 @@
       <button id="preview-btn" class ="primary-btn" onclick="finishTree()">Preview My Tree</button>
       <button id="locationbtn" class ="primary-btn" onclick="getLocation()">Share my Location</button>
     </div>
+    <button id="explore-btn" class="secondary-btn" onclick="showForest()">
+      Explore the Forest
+    </button>
     <div id="preview">
       <div id="previewCard">
         <h2>Your Christmas Tree 🎄</h2>

@@ -123,6 +123,23 @@ h1 {
   color: white;
 }
 
+#explore-btn {
+  display: block;
+  width: 200px;
+  margin: 15px auto;
+}
+
+.tool-btn {
+  height: 35px;
+  padding: 0 5px;
+  border: 1px solid #315C46;
+  border-radius: 15px;
+  background-color: #FFF8EF;
+  color: #315C46;
+  font-size: 13px;
+  appearance: none;
+}
+
 #forest {
   display: none;
   text-align: center;
@@ -261,7 +278,7 @@ h1 {
 
 #photobtn {
   display: block;
-  margin: 15px auto;
+  margin: 10px auto;
 }
 
 #photoPreview {

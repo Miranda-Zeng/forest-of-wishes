@@ -14,7 +14,7 @@ let myLocation = null;
 let uploadedPhoto = null;
 
 function setup() {
-  let canvas = createCanvas(min(windowWidth - 80, 400), 400);
+  let canvas = createCanvas(350,420);
   canvas.parent("canva");
   background("#FFF8EF");
 
@@ -95,6 +95,13 @@ function closePreview() {
   document.getElementById("preview").style.display = "none";
 }
 
+function showForest(){
+  document.getElementById("preview").style.display = "none";
+  document.getElementById("forest").style.display = "block";
+  document.getElementById("drawingPage").style.display = "none";
+  document.body.style.backgroundColor = "#F5EBC0";
+}
+
 function uploadTree() {
   let image = document.getElementById("treePreview").src;
   let wish = document.getElementById("wish").value.trim();
@@ -103,10 +110,7 @@ function uploadTree() {
     console.log("Audio error:", error.message);
   });
   socket.emit("newTree", { image: image, wish: wish, location: myLocation });
-  document.getElementById("preview").style.display = "none";
-  document.getElementById("forest").style.display = "block";
-  document.getElementById("drawingPage").style.display = "none";
-  document.body.style.backgroundColor = "#F5EBC0";
+  showForest();
 }
 
 function addTree(data) {
